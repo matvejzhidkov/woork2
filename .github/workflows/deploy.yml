@@ -51,12 +51,16 @@ jobs:
 
           Write-Host "Starting deployment..."
           # --wait ждёт, пока контейнеры станут running/healthy (вместо Start-Sleep)
-          docker compose up -d --build --wait --wait-timeout 120 # Критерий 2
+          docker compose up -d --build --wait --wait-timeout 180 # Критерий 2
           $code = $LASTEXITCODE
           docker compose ps
           if ($code -ne 0) {
               Write-Host "docker compose up failed (exit code $code)"
-              docker compose logs
+              docker compose ps -a
+              Write-Host "===== DB logs ====="
+              docker compose logs --no-color db
+              Write-Host "===== APP logs ====="
+              docker compose logs --no-color app
               exit 1
           }
 
