@@ -30,7 +30,7 @@ func main() {
 	}
 	defer db.Close()
 
-	for i := 0; i < 10; i++ {
+	for i := 0; i < 30; i++ {
 		err = db.Ping()
 		if err == nil {
 			break
